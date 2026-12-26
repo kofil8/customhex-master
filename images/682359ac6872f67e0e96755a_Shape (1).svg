@@ -1,0 +1,8 @@
+<svg width="300" height="372" viewBox="0 0 300 372" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_1_8628" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="372">
+<rect x="300" y="372" width="300" height="372" transform="rotate(180 300 372)" fill="#F5BEBE"/>
+</mask>
+<g mask="url(#mask0_1_8628)">
+<circle cx="320" cy="52" r="270" transform="rotate(180 320 52)" stroke="#F8F8F8" stroke-width="100"/>
+</g>
+</svg>

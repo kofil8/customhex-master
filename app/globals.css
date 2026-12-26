@@ -1,0 +1,511 @@
+@import "tailwindcss";
+@import "./site.css";
+
+@theme {
+  --color-ink: #1c1a1e;
+  --color-ink-soft: #545454;
+  --color-orange: #ff4d00;
+  --color-mist: #f0f0f0;
+  --color-line: #eeeeee;
+  --color-muted: #a0a0a0;
+
+  --font-sans: var(--font-dm-sans, "DM Sans", ui-sans-serif, system-ui, sans-serif);
+  --font-display: var(--font-suse, "SUSE", ui-sans-serif, system-ui, sans-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #ffffff;
+  color: var(--545454);
+  font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #ff4d00;
+  color: #ffffff;
+}
+
+/* Fix Tailwind v4 overriding Webflow container max-width in cascade */
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.container.large {
+  max-width: 1640px;
+}
+.container.slider {
+  overflow: hidden;
+}
+@media screen and (min-width: 1440px) {
+  .container.slider {
+    max-width: 1360px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* Button hover micro-interactions: dual vertical text slide + diagonal arrow swap */
+.button-primary,
+.button-secondary,
+.button-white,
+.button-tertiary,
+.button-without-bg {
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.button-primary:hover {
+  background-color: #e64300;
+}
+
+.button-secondary:hover {
+  background-color: #302d33;
+}
+
+.button-tertiary:hover {
+  background-color: #ff4d00;
+}
+
+.button-white:hover {
+  background-color: #ff4d00;
+  color: #ffffff;
+}
+
+.button-text {
+  height: 15px;
+  line-height: 15px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button-primary:hover .button-text,
+.button-secondary:hover .button-text,
+.button-white:hover .button-text,
+.button-tertiary:hover .button-text,
+.button-without-bg:hover .button-text {
+  transform: translate3d(0, -17px, 0);
+}
+
+.button-icon {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.button-icon._02 {
+  transform: translate3d(0, 0, 0);
+}
+
+.button-primary:hover .button-icon:not(._02),
+.button-secondary:hover .button-icon:not(._02),
+.button-white:hover .button-icon:not(._02),
+.button-tertiary:hover .button-icon:not(._02),
+.button-without-bg:hover .button-icon:not(._02) {
+  transform: translate3d(12px, -12px, 0);
+}
+
+.button-primary:hover .button-icon._02,
+.button-secondary:hover .button-icon._02,
+.button-white:hover .button-icon._02,
+.button-tertiary:hover .button-icon._02,
+.button-without-bg:hover .button-icon._02 {
+  transform: translate3d(10px, -10px, 0);
+}
+
+/* Marquee continuous scroll */
+@keyframes ch-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ch-marquee var(--marquee-duration, 36s) linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Project card hover parity */
+.project-item .project-button-area .button-secondary {
+  opacity: 0;
+  transform: translate3d(-20%, 0, 0);
+  transition: opacity 0.35s ease, transform 0.35s ease, background-color 0.3s ease;
+  pointer-events: none;
+}
+
+.project-item:hover .project-button-area .button-secondary,
+.project-item:focus-within .project-button-area .button-secondary {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.project-item .plus-icon {
+  transition: transform 0.35s ease;
+}
+
+.project-item:hover .plus-icon {
+  transform: rotate(90deg);
+}
+
+.project-item .project-image {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-item:hover .project-image {
+  transform: scale(1.04);
+}
+
+/* Services row hover floating preview image & arrow swap */
+.services-item-wrap {
+  transition: background-color 0.3s ease;
+}
+
+.services-item-wrap:hover .services-name {
+  color: var(--color-primary);
+}
+
+.services-item-wrap .services-image-wrap {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.95);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.services-item-wrap:hover .services-image-wrap {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.services-item-wrap .services-span-icon-02 {
+  transition: transform 0.35s ease;
+}
+
+.services-item-wrap:hover .services-span-icon-02 {
+  transform: translate3d(4px, -4px, 0);
+}
+
+/* Blog card hover icon circle */
+.blog-item .blog-icon-wrap {
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.blog-item:hover .blog-icon-wrap,
+.blog-item:focus-within .blog-icon-wrap {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.blog-item .blog-image {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.blog-item:hover .blog-image {
+  transform: scale(1.05);
+}
+
+/* Hero video lightbox button centered overlay */
+.hero-video-lighbox {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.hero-video-lighbox:hover {
+  transform: scale(1.08);
+}
+
+/* Ensure video stays behind play icon inside .background-video */
+.hero-video-wrap .w-background-video > video {
+  z-index: 0;
+}
+
+/* Footer newsletter input reset */
+.footer-text-field:focus,
+.subscribe-text-field:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Inner nav link text colors for dark inner hero */
+.navigation.is-inner {
+  border-bottom: 1px solid #dfdfdf1a;
+}
+
+.navigation.is-inner .nav-link,
+.navigation.is-inner .dropdown-toggle {
+  color: var(--white);
+}
+
+.navigation.is-inner .nav-link:hover,
+.navigation.is-inner .dropdown-toggle:hover,
+.navigation.is-inner .nav-link.w--current {
+  border-color: var(--white);
+  color: var(--white);
+}
+
+@media screen and (max-width: 991px) {
+  .navigation.is-inner .nav-link,
+  .navigation.is-inner .dropdown-toggle {
+    color: var(--font-color-primary);
+  }
+  .navigation.is-inner .nav-link:hover,
+  .navigation.is-inner .dropdown-toggle:hover,
+  .navigation.is-inner .nav-link.w--current {
+    color: var(--color-primary);
+  }
+}
+
+/* Active nav-dropdown & mobile menu open states */
+.nav-dropdown-wrapper {
+  position: relative;
+}
+
+.dropdown-list.open.is-open {
+  display: block;
+}
+
+@media screen and (min-width: 992px) {
+  .nav-menu.tab-off {
+    display: flex !important;
+  }
+  .nav-menu.tab-on {
+    display: none !important;
+  }
+  .menu-button {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .nav-menu.tab-off {
+    display: none !important;
+  }
+  .menu-button {
+    display: flex !important;
+  }
+  .nav-menu.tab-on.is-open {
+    display: flex !important;
+    z-index: 1100;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
+  }
+}
+
+.nav-sidebar.is-open {
+  display: flex !important;
+  z-index: 1100;
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.16);
+}
+
+/* Awards row hover */
+.award-item .award-content-wrap:hover {
+  background-color: #f8f8f8;
+}
+
+/* FAQ accordion transition */
+.faq-item .question-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.faq-item .question {
+  font-family: var(--font-suse), SUSE, sans-serif;
+  color: var(--font-color-primary);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3em;
+}
+
+.faq-item .arrow-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.faq-item.is-open .arrow-icon {
+  transform: rotate(180deg);
+}
+
+/* 404 original page parity */
+.not-found {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #fff;
+  color: #171717;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+.not-found__card {
+  max-width: 620px;
+}
+.not-found__code {
+  margin: 0;
+  color: #ff4d00;
+  font-size: clamp(96px, 18vw, 180px);
+  line-height: 0.85;
+  font-weight: 800;
+}
+.not-found h1 {
+  margin: 24px 0 12px;
+  font-size: clamp(32px, 6vw, 56px);
+  color: #171717;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+}
+.not-found p {
+  margin: 0 auto 28px;
+  max-width: 480px;
+  color: #545454;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.not-found__link {
+  display: inline-block;
+  padding: 14px 24px;
+  border-radius: 8px;
+  background: #ff4d00;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Ensure testimonial slide items never collapse on narrow screens */
+.testimonial-section .testimonial-slider-track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.testimonial-section .testimonial-slide-item {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  margin-right: 0;
+}
+
+@media screen and (min-width: 992px) {
+  .testimonial-section .testimonial-slide-item {
+    flex: 0 0 calc(50% - 12px);
+    margin-right: 24px;
+  }
+}
+
+/* Override overflow on testimonial-musk so 2 cards peek nicely like Webflow */
+.testimonial-section .testimonial-musk {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Footer marquee icons */
+.footer-marquee-area .marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  color: #ffffff;
+  font-family: var(--font-suse), SUSE, sans-serif;
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.footer-marquee-area .marquee-item:hover {
+  color: var(--color-primary);
+}
+
+@media screen and (max-width: 991px) {
+  .footer-marquee-area .marquee-item {
+    font-size: 48px;
+    gap: 20px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .footer-marquee-area .marquee-item {
+    font-size: 40px;
+  }
+}
+@media screen and (max-width: 479px) {
+  .footer-marquee-area .marquee-item {
+    font-size: 36px;
+  }
+}
+
+/* Original Webflow grid-column spans for desktop footer (reset on <=991px) */
+@media screen and (min-width: 992px) {
+  .footer-contact-wrap {
+    grid-column: span 3;
+  }
+  .footer-widget-wrapper {
+    grid-column: span 3;
+  }
+}
+
+/* Fallbacks for 9 SVG assets absent from original static export */
+.testimonial-section-02 {
+  background-color: #f0f0f0;
+}
+
+.blog-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 0;
+}
+
+.blog-list-item::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ff4d00;
+  flex-shrink: 0;
+}
+
+

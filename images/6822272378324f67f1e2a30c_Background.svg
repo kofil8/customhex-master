@@ -1,0 +1,9 @@
+<svg width="1920" height="200" viewBox="0 0 1920 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="1920" height="200" fill="#FF4D00"/>
+<mask id="mask0_1_1421" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="200">
+<rect width="1920" height="200" fill="#5956E9"/>
+</mask>
+<g mask="url(#mask0_1_1421)">
+<path d="M0 0C133.167 59 363 200 607.5 136C806.5 73 998 45.5 1283.5 198.5C1284.45 199.006 1285.39 199.506 1286.34 200H1601.92C1738.25 155.323 1865.47 70.3587 1920 0V200H1601.92C1491.42 236.212 1374.94 245.956 1286.34 200H0V0Z" fill="#EF6C34"/>
+</g>
+</svg>

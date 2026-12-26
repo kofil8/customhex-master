@@ -1,0 +1,11 @@
+<svg width="335" height="299" viewBox="0 0 335 299" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_1_1798" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="335" height="299">
+<rect width="335" height="299" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_1_1798)">
+<foreignObject x="-51.9906" y="-49.1035" width="553.486" height="478.893"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(25px);clip-path:url(#bgblur_0_1_1798_clip_path);height:100%;width:100%"></div></foreignObject><path data-figma-bg-blur-radius="50" d="M357.951 0.896484V86.1484H451.496V379.789H357.022V91.3828H272.009V299.148H178.009V91.4834H92.0094V299.148H-1.9906V96.1484C-1.9906 90.6256 2.48656 86.1484 8.0094 86.1484H88.2692V10.9961C88.2692 5.47331 92.7464 0.996094 98.2692 0.996094H168.517C174.04 0.996094 178.517 5.47331 178.517 10.9961V86.1484H267.702V10.8965C267.702 5.37373 272.179 0.896645 277.702 0.896484H357.951Z" fill="white" fill-opacity="0.2"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_1_1798_clip_path" transform="translate(51.9906 49.1035)"><path d="M357.951 0.896484V86.1484H451.496V379.789H357.022V91.3828H272.009V299.148H178.009V91.4834H92.0094V299.148H-1.9906V96.1484C-1.9906 90.6256 2.48656 86.1484 8.0094 86.1484H88.2692V10.9961C88.2692 5.47331 92.7464 0.996094 98.2692 0.996094H168.517C174.04 0.996094 178.517 5.47331 178.517 10.9961V86.1484H267.702V10.8965C267.702 5.37373 272.179 0.896645 277.702 0.896484H357.951Z"/>
+</clipPath></defs>
+</svg>
